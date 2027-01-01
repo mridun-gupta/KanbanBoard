@@ -217,3 +217,16 @@ a {
         filter: drop-shadow(0rem 0rem 0.5rem #AD88F2);
     }
 }
+
+/* phones: one column under another */
+@media (max-width: 700px) {
+    .stakes { flex-direction: column; align-items: stretch; padding: 1rem; height: auto; }
+    .stakes .task-stake { width: 100%; height: auto; box-sizing: border-box; }
+}
+
+/* ticker: pauses on hover, press or focus; still when motion is reduced */
+.ticker:hover #announcements, .ticker:active #announcements, .ticker:focus-within #announcements { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    .ticker { white-space: normal; font-size: 1rem; padding: 0.5rem; }
+    #announcements { animation: none; transform: none; width: auto; }
+}
